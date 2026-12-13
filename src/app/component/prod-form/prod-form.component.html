@@ -1,0 +1,43 @@
+<div class="card bg-light mb-4">
+    <div class="card-body">
+        <h4 class="text-center">Product Form</h4>
+        <form #prodForm="ngForm" ngSubmit="onSubmit()">
+            <div class="form-group">
+                <label for="pname">Product Name : </label>
+                <input type="text" class="form-control" name="pname" ngModel required>
+            </div>
+
+            <div class="form-group">
+                <label for="pImg">Product Image : </label>
+                <input type="url" class="form-control" name="pImg" ngModel required>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Product Description : </label>
+                <input type="text" class="form-control" name="description" ngModel required>
+            </div>
+
+            <div class="form-group">
+                <label for="category">Product Category : </label>
+                <input type="text" class="form-control" name="category" ngModel required>
+            </div>
+
+            <div class="form-group">
+                <label for="price">Product Price : </label>
+                <input type="number" class="form-control " name="price" ngModel required>
+            </div>
+
+            <div class="form-group">
+                <label for="isAvailable">Product Status : </label>
+                <select name="isAvailable" class="form-control" ngModel required>
+                    <option value="">Select status</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+
+            <button *ngIf="!isInEditMode" mat-raised-button color="primary" class="w-100">Add Product</button>
+            <button *ngIf="isInEditMode" mat-raised-button color="warn" class="w-100">Update Product</button>
+        </form>
+    </div>
+</div>

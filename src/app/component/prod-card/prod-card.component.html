@@ -1,0 +1,33 @@
+<div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let prod of productData">
+        <div class="card h-100">
+            <div class="card-header bg-dark text-white" style="height: 50px; padding: 13px">
+                <h3>{{prod.name}}</h3>
+            </div>
+            <div class="card-body bg-light">
+                <figure class="img-box">
+                    <img [src]="prod.image" [alt]="prod.name">
+
+                    <figcaption class="product-details">
+                        <p>{{prod.description}}</p>
+                        <h4>Category : {{prod.category}}</h4>
+                        <h5>Price : {{prod.price | currency:'INR':'symbol':'1.0-0'}}</h5>
+                        <h5>
+                            <span class="stock-status" [ngClass]="prod.isAvailable ? 'available' : 'out-of-stock'">
+                                {{prod.isAvailable ? 'Available' : 'Out of Stock'}}
+                            </span>
+                        </h5>
+                    </figcaption>
+                </figure>
+            </div>
+            <div class="card-footer d-flex justify-content-between bg-dark text-white">
+                <button mat-mini-fab color="primary">
+                    <mat-icon>edit</mat-icon>
+                </button>
+                <button mat-mini-fab color="warn">
+                    <mat-icon>delete</mat-icon>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,11 @@
+<h2 class="text-center bg-dark text-white py-2">PRODUCT CRUD</h2>
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 offset-2">
+            <app-prod-form (editNewProd)="onCreateProd($event)"></app-prod-form>
+        </div>
+        <div class="col-md-12">
+            <app-prod-card [productData]="prodData"></app-prod-card>
+        </div>
+    </div>
+</div>
